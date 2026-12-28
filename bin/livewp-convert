@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Kecilkan video supaya ringan. File asli tidak diubah.
+# Pakai: livewp-convert VIDEO [TINGGI] [FPS]   (bawaan: 1080 30)
+#        livewp-convert --all                  (semua yang di atas 1080p)
+set -euo pipefail
+PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
+
+dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
+
+convert() {
+  local src="$1" height="$2" fps="$3" base out tmp
+  base="$(basename -- "${src%.*}")"
+  base="$(sed -E 's/\.[0-9]+x[0-9]+$//' <<< "$base")"
+  out="$dir/$base.${height}p.mp4"
+  tmp="$dir/.$base.${height}p.tmp.mp4"
+
+  if [[ -e "$out" ]]; then
+    echo "Lewati, sudah ada: $(basename -- "$out")"
+    return 0
+  fi
+
+  echo "Memproses: $(basename -- "$src")"
+  if ffmpeg -nostdin -y -v error -stats -i "$src" \
+    -vf "scale=-2:${height}:flags=lanczos,fps=${fps}" \
+    -c:v libx264 -crf 18 -pix_fmt yuv420p -an "$tmp"; then
+    mv -- "$tmp" "$out"
+    echo "Selesai: $(basename -- "$out")"
+  else
+    rm -f -- "$tmp"
+    echo "Gagal: $src" >&2
+    return 1
+  fi
+}
+
+case "${1:-}" in
+  "")
+    sed -n '2,4s/^# //p' "$0" >&2
+    exit 1
+    ;;
+  --all)
+    status=0
+    while IFS= read -r name; do
+      h="$(ffprobe -v error -select_streams v:0 -show_entries stream=height \
+        -of default=nw=1:nk=1 "$dir/$name" | head -n 1)" || h=""
+      [[ "$h" =~ ^[0-9]+$ ]] || continue
+      if (( h > 1080 )); then
+        convert "$dir/$name" 1080 30 || status=1
+      fi
+    done < <(livewp-list)
+    exit "$status"
+    ;;
+  *)
+    src="$1"
+    [[ -f "$src" ]] || src="$dir/$1"
+    [[ -f "$src" ]] || { echo "Video tidak ditemukan: $1" >&2; exit 1; }
+    convert "$src" "${2:-1080}" "${3:-30}"
+    ;;
+esac

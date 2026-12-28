@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Pilih live wallpaper lewat menu fuzzel.
+set -euo pipefail
+PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
+
+pick="$(livewp-list | fuzzel --dmenu -p 'Wallpaper: ')" || exit 0
+[[ -n "$pick" ]] || exit 0
+exec livewp-set "$pick"

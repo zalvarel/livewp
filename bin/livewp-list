@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tampilkan semua video di folder live wallpaper.
+set -euo pipefail
+
+dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
+find "$dir" -maxdepth 1 -type f ! -name '.*' ! -name wallpaper.mp4 \
+  -regextype posix-extended -iregex '.*\.(mp4|webm|mkv|mov|gif)' \
+  -printf '%f\n' | sort

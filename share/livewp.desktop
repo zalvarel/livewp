@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Live Wallpaper
+Comment=Ganti live wallpaper
+Exec=@BIN@/livewp-menu
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Utility;

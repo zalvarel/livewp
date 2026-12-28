@@ -17,6 +17,13 @@ fi
 exec 9> "${XDG_RUNTIME_DIR:-/tmp}/livewp-$UID.lock"
 flock 9
 
+# Turned off with livewp-toggle: skip the restore on login.
+# Picking a video turns the live wallpaper back on.
+if [[ "$pick" == "wallpaper.mp4" && -e "$dir/.off" ]]; then
+  exit 0
+fi
+rm -f -- "$dir/.off"
+
 # Copy to a temporary file first so a failed copy keeps the old wallpaper.
 if [[ "$pick" != "wallpaper.mp4" ]]; then
   cp -- "$dir/$pick" "$dir/.wallpaper.tmp"

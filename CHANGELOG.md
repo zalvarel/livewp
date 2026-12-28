@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- `livewp-toggle`: turn the live wallpaper on or off, from the launcher, the menu or `Alt+Shift+W`
+- When turned off, it stays off after login
+
 ## 1.2.0
 
 - Smooth switching: the new video starts on top of the old one, no more blank screen

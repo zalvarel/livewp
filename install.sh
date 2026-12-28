@@ -31,7 +31,9 @@ fi
 mkdir -p "$bin" "$apps" "$icons" "${LIVEWP_DIR:-$HOME/Videos/livewp}"
 install -m 755 "$here"/bin/livewp-* "$bin/"
 install -m 644 "$here/share/livewp.png" "$icons/livewp.png"
-sed "s|@BIN@|$bin|; s|@ICON@|$icons/livewp.png|" "$here/share/livewp.desktop" > "$apps/livewp.desktop"
+for app in livewp livewp-toggle; do
+  sed "s|@BIN@|$bin|; s|@ICON@|$icons/livewp.png|" "$here/share/$app.desktop" > "$apps/$app.desktop"
+done
 echo "Installed commands to $bin"
 
 # Hyprland reads hyprland.lua when it exists, otherwise hyprland.conf.

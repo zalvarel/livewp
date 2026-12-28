@@ -12,6 +12,7 @@ Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat m
 
 - Pilih video lewat menu di launcher
 - Satu tombol untuk satu wallpaper
+- Nyala/matikan lewat launcher, menu, atau `Alt+Shift+W`, tetap mati setelah login
 - Wallpaper terakhir menyala lagi setelah login
 - Video berhenti saat tertutup jendela, supaya hemat CPU dan RAM
 - Mengecilkan video 4K ke 1080p 30 fps

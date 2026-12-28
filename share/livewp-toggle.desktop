@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Live Wallpaper On/Off
+Comment=Turn the live wallpaper on or off
+Comment[id]=Nyalakan atau matikan live wallpaper
+Exec=@BIN@/livewp-toggle
+Icon=@ICON@
+Terminal=false
+Categories=Utility;

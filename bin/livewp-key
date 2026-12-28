@@ -28,7 +28,7 @@ fi
 # Nothing to do when this video is already playing.
 current=""
 [[ -f "$dir/.current" ]] && current="$(< "$dir/.current")"
-if [[ "$pick" == "$current" ]] && pgrep -u "$UID" mpvpaper >/dev/null; then
+if [[ "$pick" == "$current" && ! -e "$dir/.off" ]] && pgrep -u "$UID" mpvpaper >/dev/null; then
   exit 0
 fi
 

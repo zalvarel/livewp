@@ -3,6 +3,13 @@
 set -euo pipefail
 PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
 
-pick="$(livewp-list | fuzzel --dmenu -p 'Wallpaper: ')" || exit 0
+if [[ "$(livewp-toggle status)" == "on" ]]; then
+  switch="Turn off live wallpaper"
+else
+  switch="Turn on live wallpaper"
+fi
+
+pick="$({ livewp-list; echo "$switch"; } | fuzzel --dmenu -p 'Wallpaper: ')" || exit 0
 [[ -n "$pick" ]] || exit 0
+[[ "$pick" != "$switch" ]] || exec livewp-toggle
 exec livewp-set "$pick"

@@ -18,10 +18,12 @@ for f in "$hypr/hyprland.lua" "$hypr/hyprland.conf"; do
 done
 
 rm -f "$hypr/livewp.lua" "$hypr/livewp.conf"
-for name in set list menu key slots convert; do
+for name in set list menu key slots convert toggle; do
   rm -f "$HOME/.local/bin/livewp-$name"
 done
 rm -f "$HOME/.local/share/applications/livewp.desktop"
+rm -f "$HOME/.local/share/applications/livewp-toggle.desktop"
+rm -f "${LIVEWP_DIR:-$HOME/Videos/livewp}/.off"
 rm -f "$HOME/.local/share/icons/hicolor/512x512/apps/livewp.png"
 rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/livewp.svg"
 

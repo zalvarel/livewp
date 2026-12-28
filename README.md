@@ -12,6 +12,7 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 - Pick a video from a menu in your app launcher
 - One shortcut per wallpaper
+- Turn it on or off from the launcher, the menu or `Alt+Shift+W`
 - Smooth fade between wallpapers (Lua config)
 - The last wallpaper comes back after login
 - Playback stops while windows cover the wallpaper, to save CPU and RAM
@@ -55,6 +56,7 @@ The commands are installed to `~/.local/bin`. Add it to your `PATH` to run them 
 |---|---|
 | `livewp-menu` | Pick a wallpaper from a menu |
 | `livewp-set VIDEO` | Set a specific video |
+| `livewp-toggle [on\|off\|status]` | Turn the live wallpaper on or off |
 | `livewp-key 1` | Set the video on line 1 of `shortcut.txt` |
 | `livewp-slots` | Rebuild `shortcut.txt` in alphabetical order |
 | `livewp-list` | List your videos |
@@ -62,6 +64,8 @@ The commands are installed to `~/.local/bin`. Add it to your `PATH` to run them 
 | `livewp-convert --all` | Shrink every video above 1080p |
 
 To change the order, edit `~/Videos/livewp/shortcut.txt`: one file name per line, line 1 is `Alt+F1`.
+
+When turned off, it stays off after login. Turn it on again, or pick any wallpaper.
 
 `wallpaper.mp4` is a copy of the current wallpaper. Don't delete it or use that name for your own videos.
 

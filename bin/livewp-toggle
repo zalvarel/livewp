@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Turn the live wallpaper on or off. Stays off after login until turned on.
+# Usage: livewp-toggle [on|off|status]   (default: switch between on and off)
+set -euo pipefail
+PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
+
+dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
+action="${1:-toggle}"
+
+# A player that was just told to quit can linger, so .off counts as off.
+running() { [[ ! -e "$dir/.off" ]] && pgrep -u "$UID" mpvpaper >/dev/null; }
+
+case "$action" in
+  on|off) ;;
+  toggle) if running; then action="off"; else action="on"; fi ;;
+  status) if running; then echo "on"; else echo "off"; fi; exit 0 ;;
+  *) sed -n '2,3s/^# //p' "$0" >&2; exit 1 ;;
+esac
+
+if [[ "$action" == "off" ]]; then
+  # Wait for a switch in progress, so its new player is closed too.
+  exec 9> "${XDG_RUNTIME_DIR:-/tmp}/livewp-$UID.lock"
+  flock 9
+  touch -- "$dir/.off"
+  pkill -u "$UID" mpvpaper || true
+  exit 0
+fi
+
+if [[ ! -f "$dir/wallpaper.mp4" ]]; then
+  notify-send "Live Wallpaper" "Pick a wallpaper first" || true
+  exit 1
+fi
+if ! running; then
+  rm -f -- "$dir/.off"
+  exec livewp-set wallpaper.mp4
+fi

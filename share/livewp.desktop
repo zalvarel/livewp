@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Live Wallpaper
-Comment=Ganti live wallpaper
+Comment=Change the live wallpaper
+Comment[id]=Ganti live wallpaper
 Exec=@BIN@/livewp-menu
 Icon=preferences-desktop-wallpaper
 Terminal=false

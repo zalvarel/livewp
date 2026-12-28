@@ -1,6 +1,9 @@
-# Video wallpaper tidak ikut di-upload
+# Wallpaper videos are not part of the repo
 *.mp4
 *.webm
 *.mkv
 *.mov
 *.gif
+
+# README demo
+!docs/demo.gif

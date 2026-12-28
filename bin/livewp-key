@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Pasang video sesuai nomor baris di shortcut.txt.
-# Pakai: livewp-key NOMOR
+# Set the video on line NUMBER of shortcut.txt.
+# Usage: livewp-key NUMBER
 set -euo pipefail
 PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
 
@@ -8,7 +8,7 @@ dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
 num="${1:-}"
 
 if [[ ! "$num" =~ ^[1-9][0-9]*$ ]]; then
-  echo "Pakai: livewp-key NOMOR" >&2
+  echo "Usage: livewp-key NUMBER" >&2
   exit 1
 fi
 
@@ -16,7 +16,7 @@ pick=""
 [[ -f "$dir/shortcut.txt" ]] && pick="$(sed -n "${num}p" "$dir/shortcut.txt")"
 
 if [[ -z "$pick" || ! -f "$dir/$pick" ]]; then
-  notify-send "Live Wallpaper" "Alt+F$num belum ada videonya" || true
+  notify-send "Live Wallpaper" "No video assigned to Alt+F$num" || true
   exit 1
 fi
 exec livewp-set "$pick"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Susun ulang shortcut.txt dari 12 video pertama (urut abjad).
+# Rebuild shortcut.txt from the first 12 videos (alphabetical).
 set -euo pipefail
 PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
 

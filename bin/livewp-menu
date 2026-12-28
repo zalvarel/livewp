@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pilih live wallpaper lewat menu fuzzel.
+# Pick a live wallpaper from a fuzzel menu.
 set -euo pipefail
 PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
 

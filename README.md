@@ -1,35 +1,79 @@
 # livewp
 
-Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat menu atau tombol `Alt+F1` sampai `Alt+F12`, tanpa buka terminal.
+A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu or with `Alt+F1` to `Alt+F12`, no terminal needed.
 
-Dibuat dan dipakai di Arch Linux + Hyprland + Caelestia Shell.
+[Bahasa Indonesia](README.id.md)
 
-## Fitur
+<!-- Remove this comment once docs/demo.gif exists:
+![livewp demo](docs/demo.gif)
+-->
 
-- Menu pilih video, bisa dibuka dari launcher
-- Satu tombol untuk satu wallpaper
-- Wallpaper terakhir otomatis menyala lagi setelah login
-- Video berhenti saat tertutup jendela supaya hemat CPU dan RAM
-- Pengecil video 4K ke 1080p 30 fps
+## Features
 
-## Kebutuhan
+- Pick a video from a menu in your app launcher
+- One shortcut per wallpaper
+- The last wallpaper comes back after login
+- Playback stops while windows cover the wallpaper, to save CPU and RAM
+- Shrinks 4K videos to 1080p 30 fps
+- Plain Bash scripts, no background service of its own
 
-- Hyprland 0.55 ke atas (config Lua)
+## Requirements
+
+- Hyprland, with either a Lua or a `.conf` config
 - `mpvpaper`, `fuzzel`, `ffmpeg`, `libnotify`
+
+On Arch Linux:
 
 ```sh
 paru -S --needed mpvpaper fuzzel ffmpeg libnotify
 ```
 
-## Instalasi
+## Install
 
 ```sh
+git clone https://github.com/zalvarel/livewp.git
+cd livewp
 ./install.sh
+hyprctl reload
 ```
 
-Lalu salin isi [`hypr/livewp.lua`](hypr/livewp.lua) ke config Hyprland, dan jalankan `hyprctl reload`.
+The installer asks before it touches your Hyprland config, and makes a backup first. Use `--hypr` or `--no-hypr` to skip the question.
 
-Kalau memakai Caelestia Shell, matikan wallpaper bawaannya di `~/.config/caelestia/shell.json` supaya videonya tidak tertutup:
+## Quick start
+
+1. Put some videos in `~/Videos/livewp/`
+2. Shrink the big ones: `~/.local/bin/livewp-convert --all`
+3. Assign the shortcuts: `~/.local/bin/livewp-slots`
+4. Press `Alt+F1`, or open **Live Wallpaper** from your launcher
+
+## Commands
+
+The commands are installed to `~/.local/bin`. Add it to your `PATH` to run them by name.
+
+| Command | What it does |
+|---|---|
+| `livewp-menu` | Pick a wallpaper from a menu |
+| `livewp-set VIDEO` | Set a specific video |
+| `livewp-key 1` | Set the video on line 1 of `shortcut.txt` |
+| `livewp-slots` | Rebuild `shortcut.txt` in alphabetical order |
+| `livewp-list` | List your videos |
+| `livewp-convert VIDEO [HEIGHT] [FPS]` | Shrink one video |
+| `livewp-convert --all` | Shrink every video above 1080p |
+
+To change the order, edit `~/Videos/livewp/shortcut.txt`: one file name per line, line 1 is `Alt+F1`.
+
+`wallpaper.mp4` is a copy of the current wallpaper. Don't delete it or use that name for your own videos.
+
+## Settings
+
+| Variable | Default |
+|---|---|
+| `LIVEWP_DIR` | `~/Videos/livewp` |
+| `LIVEWP_MPV_OPTS` | `no-audio loop hwdec=auto` |
+
+## Troubleshooting
+
+**The video doesn't show.** Another wallpaper program may be drawing on top. Stop `hyprpaper`, `swww` or similar. For Caelestia Shell, turn off its wallpaper in `~/.config/caelestia/shell.json`:
 
 ```json
 {
@@ -39,31 +83,18 @@ Kalau memakai Caelestia Shell, matikan wallpaper bawaannya di `~/.config/caelest
 }
 ```
 
-## Cara pakai
+**The video stutters.** Run `livewp-convert --all`, or go lower with `livewp-convert VIDEO 720 24`.
 
-Taruh video di `~/Videos/livewp/`, lalu:
+**I need Alt+F4.** It is taken by wallpaper 4. Remove that shortcut in `~/.config/hypr/livewp.lua` or `livewp.conf`. Running the installer again restores it.
 
-| Perintah | Fungsi |
-|---|---|
-| `livewp-menu` | Pilih wallpaper lewat menu |
-| `livewp-set VIDEO` | Pasang video tertentu |
-| `livewp-key 1` | Pasang video di baris 1 `shortcut.txt` |
-| `livewp-slots` | Susun ulang `shortcut.txt` sesuai abjad |
-| `livewp-convert VIDEO [TINGGI] [FPS]` | Kecilkan satu video |
-| `livewp-convert --all` | Kecilkan semua video di atas 1080p |
+## Uninstall
 
-Urutan tombol diatur di `~/Videos/livewp/shortcut.txt`, satu nama file per baris. Baris 1 untuk `Alt+F1`, dan seterusnya.
+```sh
+./uninstall.sh
+```
 
-`wallpaper.mp4` adalah salinan video yang sedang dipakai. Jangan dihapus dan jangan dipakai sebagai nama video asli.
+Your videos are kept.
 
-## Pengaturan
+## License
 
-| Variabel | Bawaan |
-|---|---|
-| `LIVEWP_DIR` | `~/Videos/livewp` |
-| `LIVEWP_MPV_OPTS` | `no-audio loop hwdec=auto` |
-
-## Catatan
-
-- `Alt+F4` ikut terpakai. Lewati angka 4 di `hypr/livewp.lua` kalau masih dibutuhkan.
-- Video wallpaper tidak disertakan di repo ini.
+[MIT](LICENSE). Wallpaper videos are not included.

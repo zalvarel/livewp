@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tampilkan semua video di folder live wallpaper.
+# List every video in the live wallpaper folder.
 set -euo pipefail
 
 dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"

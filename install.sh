@@ -8,6 +8,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bin="$HOME/.local/bin"
 apps="$HOME/.local/share/applications"
+icons="$HOME/.local/share/icons/hicolor/512x512/apps"
 hypr="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 mode="ask"
 
@@ -27,9 +28,10 @@ if (( ${#missing[@]} )); then
   echo "On Arch: paru -S --needed mpvpaper fuzzel ffmpeg libnotify"
 fi
 
-mkdir -p "$bin" "$apps" "${LIVEWP_DIR:-$HOME/Videos/livewp}"
+mkdir -p "$bin" "$apps" "$icons" "${LIVEWP_DIR:-$HOME/Videos/livewp}"
 install -m 755 "$here"/bin/livewp-* "$bin/"
-sed "s|@BIN@|$bin|" "$here/share/livewp.desktop" > "$apps/livewp.desktop"
+install -m 644 "$here/share/livewp.png" "$icons/livewp.png"
+sed "s|@BIN@|$bin|; s|@ICON@|$icons/livewp.png|" "$here/share/livewp.desktop" > "$apps/livewp.desktop"
 echo "Installed commands to $bin"
 
 # Hyprland reads hyprland.lua when it exists, otherwise hyprland.conf.

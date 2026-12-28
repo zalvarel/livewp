@@ -22,6 +22,8 @@ for name in set list menu key slots convert; do
   rm -f "$HOME/.local/bin/livewp-$name"
 done
 rm -f "$HOME/.local/share/applications/livewp.desktop"
+rm -f "$HOME/.local/share/icons/hicolor/512x512/apps/livewp.png"
+rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/livewp.svg"
 
 left="$(grep -RlE 'livewp-|mpvpaper' "$hypr" --include='*.lua' --include='*.conf' 2>/dev/null || true)"
 if [[ -n "$left" ]]; then

@@ -4,6 +4,6 @@ Name=Live Wallpaper
 Comment=Change the live wallpaper
 Comment[id]=Ganti live wallpaper
 Exec=@BIN@/livewp-menu
-Icon=preferences-desktop-wallpaper
+Icon=@ICON@
 Terminal=false
 Categories=Utility;

@@ -1,8 +1,12 @@
+<img src="share/livewp.png" alt="livewp logo" width="120">
+
 # livewp
 
 Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat menu atau tombol `Alt+F1` sampai `Alt+F12`, tanpa buka terminal.
 
 [English](README.md)
+
+![Demo livewp](docs/demo.webp)
 
 ## Fitur
 

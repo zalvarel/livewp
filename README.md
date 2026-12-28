@@ -1,12 +1,12 @@
+<img src="share/livewp.png" alt="livewp logo" width="120">
+
 # livewp
 
 A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu or with `Alt+F1` to `Alt+F12`, no terminal needed.
 
 [Bahasa Indonesia](README.id.md)
 
-<!-- Remove this comment once docs/demo.gif exists:
-![livewp demo](docs/demo.gif)
--->
+![livewp demo](docs/demo.webp)
 
 ## Features
 

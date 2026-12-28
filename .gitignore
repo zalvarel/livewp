@@ -4,6 +4,3 @@
 *.mkv
 *.mov
 *.gif
-
-# README demo
-!docs/demo.gif

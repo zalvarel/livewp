@@ -10,3 +10,13 @@ end)
 for i = 1, 12 do
     hl.bind("ALT + F" .. i, hl.dsp.exec_cmd(bin .. "/livewp-key " .. i))
 end
+
+-- Fade between wallpapers. Other styles: "popin 80%", "slide left"
+hl.layer_rule({
+    match = { namespace = "^mpvpaper$" },
+    animation = "fade",
+})
+
+-- Close the old wallpaper at once, or it flashes on top of the new one.
+-- This also removes the closing fade of other layers, such as menus.
+hl.animation({ leaf = "fadeLayersOut", enabled = false })

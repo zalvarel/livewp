@@ -12,6 +12,7 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 - Pick a video from a menu in your app launcher
 - One shortcut per wallpaper
+- Smooth fade between wallpapers (Lua config)
 - The last wallpaper comes back after login
 - Playback stops while windows cover the wallpaper, to save CPU and RAM
 - Shrinks 4K videos to 1080p 30 fps
@@ -70,6 +71,8 @@ To change the order, edit `~/Videos/livewp/shortcut.txt`: one file name per line
 |---|---|
 | `LIVEWP_DIR` | `~/Videos/livewp` |
 | `LIVEWP_MPV_OPTS` | `no-audio loop hwdec=auto` |
+| `LIVEWP_OVERLAP` | `1.2` (seconds both videos play during a switch) |
+| `LIVEWP_COOLDOWN` | `3` (seconds before a shortcut works again) |
 
 ## Troubleshooting
 

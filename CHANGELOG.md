@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Smooth switching: the new video starts on top of the old one, no more blank screen
+- Fade animation for wallpapers in the Lua config
+- Shortcuts have a 3 second cooldown: extra key presses are ignored, not queued
+- Pressing the shortcut of the current wallpaper does nothing
+
 ## 1.1.0
 
 - Installer can add autostart and shortcuts to Hyprland, with a backup

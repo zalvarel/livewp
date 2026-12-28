@@ -5,6 +5,7 @@ set -euo pipefail
 
 dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
 opts="${LIVEWP_MPV_OPTS:-no-audio loop hwdec=auto}"
+overlap="${LIVEWP_OVERLAP:-1.2}"
 pick="${1:-}"
 
 if [[ -z "$pick" || ! -f "$dir/$pick" ]]; then
@@ -12,12 +13,21 @@ if [[ -z "$pick" || ! -f "$dir/$pick" ]]; then
   exit 1
 fi
 
+# One switch at a time, so quick key presses don't leave extra players behind.
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/livewp-$UID.lock"
+flock 9
+
 # Copy to a temporary file first so a failed copy keeps the old wallpaper.
 if [[ "$pick" != "wallpaper.mp4" ]]; then
   cp -- "$dir/$pick" "$dir/.wallpaper.tmp"
   mv -f -- "$dir/.wallpaper.tmp" "$dir/wallpaper.mp4"
+  printf '%s\n' "$pick" > "$dir/.current"
 fi
 
-pkill mpvpaper || true
-sleep 0.3
-exec mpvpaper -f -s -o "$opts" ALL "$dir/wallpaper.mp4"
+# Start the new video on top of the old one, then close the old one.
+mapfile -t old < <(pgrep -u "$UID" mpvpaper || true)
+mpvpaper -f -s -o "$opts" ALL "$dir/wallpaper.mp4" 9>&-
+if (( ${#old[@]} )); then
+  sleep "$overlap"
+  kill "${old[@]}" 2>/dev/null || true
+fi

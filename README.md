@@ -10,7 +10,7 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 ## Features
 
-- Pick a video from a menu in your app launcher
+- Pick a video from a popup with thumbnails, or a plain fuzzel menu
 - One shortcut per wallpaper
 - Turn it on or off from the launcher, the menu or `Alt+Shift+W`
 - Smooth fade between wallpapers (Lua config)
@@ -23,11 +23,13 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 - Hyprland, with either a Lua or a `.conf` config
 - `mpvpaper`, `fuzzel`, `ffmpeg`, `libnotify`
+- Optional: `quickshell`, for the menu with thumbnails. Without it the menu uses fuzzel.
 
 On Arch Linux:
 
 ```sh
 paru -S --needed mpvpaper fuzzel ffmpeg libnotify
+paru -S quickshell-git   # optional
 ```
 
 ## Install
@@ -54,14 +56,33 @@ The commands are installed to `~/.local/bin`. Add it to your `PATH` to run them 
 
 | Command | What it does |
 |---|---|
-| `livewp-menu` | Pick a wallpaper from a menu |
+| `livewp-menu` | Open the menu. Run it again to close it |
 | `livewp-set VIDEO` | Set a specific video |
 | `livewp-toggle [on\|off\|status]` | Turn the live wallpaper on or off |
 | `livewp-key 1` | Set the video on line 1 of `shortcut.txt` |
 | `livewp-slots` | Rebuild `shortcut.txt` in alphabetical order |
 | `livewp-list` | List your videos |
+| `livewp-thumbs` | Make the menu thumbnails (the menu runs it for you) |
 | `livewp-convert VIDEO [HEIGHT] [FPS]` | Shrink one video |
 | `livewp-convert --all` | Shrink every video above 1080p |
+
+## The menu
+
+With Quickshell installed, `livewp-menu` opens a popup in the middle of the screen. It is a separate Quickshell instance, so it doesn't touch your shell config (Caelestia or other), and it quits when it closes, so it uses no memory in between.
+
+| Key | What it does |
+|---|---|
+| Type | Search |
+| Arrows | Move the selection |
+| `Enter` or click | Set the wallpaper. Turns it on when it is off. The menu stays open |
+| `Tab` or the switch | Turn the live wallpaper on or off |
+| `Esc` or click outside | Close |
+
+Thumbnails are made once with ffmpeg and kept in `~/.cache/livewp/thumbs`. A thumbnail is made again when its video changes. The menu shows up right away, new thumbnails follow.
+
+The menu is in English, or in Indonesian when your locale is `id` or `LIVEWP_LANG=id`.
+
+## Shortcuts
 
 To change the order, edit `~/Videos/livewp/shortcut.txt`: one file name per line, line 1 is `Alt+F1`.
 
@@ -77,6 +98,8 @@ When turned off, it stays off after login. Turn it on again, or pick any wallpap
 | `LIVEWP_MPV_OPTS` | `no-audio loop hwdec=auto` |
 | `LIVEWP_OVERLAP` | `1.2` (seconds both videos play during a switch) |
 | `LIVEWP_COOLDOWN` | `3` (seconds before a shortcut works again) |
+| `LIVEWP_LANG` | from your locale (`en` or `id`, menu language) |
+| `LIVEWP_MENU` | empty (`fuzzel` always uses the fuzzel menu) |
 
 ## Troubleshooting
 

@@ -5,6 +5,7 @@ set -euo pipefail
 hypr="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 
 pkill mpvpaper || true
+pkill -f -- "$HOME/.local/share/livewp/menu" || true
 
 for f in "$hypr/hyprland.lua" "$hypr/hyprland.conf"; do
   [[ -f "$f" ]] || continue
@@ -18,12 +19,13 @@ for f in "$hypr/hyprland.lua" "$hypr/hyprland.conf"; do
 done
 
 rm -f "$hypr/livewp.lua" "$hypr/livewp.conf"
-for name in set list menu key slots convert toggle; do
+for name in set list menu key slots convert toggle thumbs; do
   rm -f "$HOME/.local/bin/livewp-$name"
 done
 rm -f "$HOME/.local/share/applications/livewp.desktop"
 rm -f "$HOME/.local/share/applications/livewp-toggle.desktop"
 rm -f "${LIVEWP_DIR:-$HOME/Videos/livewp}/.off"
+rm -rf "$HOME/.local/share/livewp" "${XDG_CACHE_HOME:-$HOME/.cache}/livewp"
 rm -f "$HOME/.local/share/icons/hicolor/512x512/apps/livewp.png"
 rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/livewp.svg"
 

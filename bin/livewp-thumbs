@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Make the menu thumbnails, cached in ~/.cache/livewp/thumbs.
+# Prints "VIDEO<TAB>THUMBNAIL" per video: cached ones first, then new ones
+# as soon as each is made. A thumbnail is made again when its video changes.
+set -euo pipefail
+PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
+
+dir="${LIVEWP_DIR:-$HOME/Videos/livewp}"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/livewp/thumbs"
+mkdir -p -- "$cache"
+
+thumb_of() {
+  local key
+  key="$(printf '%s' "$dir/$1" | md5sum)"
+  printf '%s/%s.jpg\n' "$cache" "${key%% *}"
+}
+
+# The thumbnail gets the video's modification time, so a change is noticed.
+fresh() {
+  [[ -s "$2" && "$(stat -c %Y -- "$1")" == "$(stat -c %Y -- "$2")" ]]
+}
+
+todo=()
+while IFS= read -r name; do
+  thumb="$(thumb_of "$name")"
+  if fresh "$dir/$name" "$thumb"; then
+    printf '%s\t%s\n' "$name" "$thumb"
+  else
+    todo+=("$name")
+  fi
+done < <(livewp-list)
+(( ${#todo[@]} )) || exit 0
+
+# Two menus opened quickly after each other must not make the same files.
+exec 7> "$cache/.lock"
+flock 7
+
+for name in "${todo[@]}"; do
+  src="$dir/$name"
+  thumb="$(thumb_of "$name")"
+  tmp="$thumb.tmp.jpg"
+  if ! fresh "$src" "$thumb"; then
+    # A frame 2 seconds in looks better than the first one, which is often
+    # black. Very short videos fall back to the first frame.
+    for seek in 2 0; do
+      nice -n 10 ffmpeg -nostdin -y -v error -ss "$seek" -i "$src" -frames:v 1 \
+        -vf "scale=480:-2:flags=bicubic" -q:v 4 "$tmp" 2>/dev/null || true
+      [[ -s "$tmp" ]] && break
+    done
+    if [[ ! -s "$tmp" ]]; then
+      rm -f -- "$tmp"
+      echo "No thumbnail for: $name" >&2
+      continue
+    fi
+    touch -r "$src" -- "$tmp"
+    mv -f -- "$tmp" "$thumb"
+  fi
+  printf '%s\t%s\n' "$name" "$thumb"
+done

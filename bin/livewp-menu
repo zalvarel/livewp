@@ -1,15 +1,55 @@
 #!/usr/bin/env bash
-# Pick a live wallpaper from a fuzzel menu.
+# Pick a live wallpaper from a menu. Run it again to close the menu.
+# Uses the Quickshell popup when Quickshell is installed, fuzzel otherwise.
+# LIVEWP_MENU=fuzzel always uses fuzzel.
 set -euo pipefail
-PATH="$(dirname -- "$(readlink -f -- "$0")"):$PATH"
+here="$(dirname -- "$(readlink -f -- "$0")")"
+PATH="$here:$PATH"
 
-if [[ "$(livewp-toggle status)" == "on" ]]; then
-  switch="Turn off live wallpaper"
-else
-  switch="Turn on live wallpaper"
+# Installed: ~/.local/bin -> ~/.local/share/livewp/menu. From the repo: share/livewp/menu.
+qml="$(readlink -f -- "$here/../share/livewp/menu")"
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/livewp-menu-$UID.pid"
+
+fuzzel_menu() {
+  local switch pick
+  if [[ "$(livewp-toggle status)" == "on" ]]; then
+    switch="Turn off live wallpaper"
+  else
+    switch="Turn on live wallpaper"
+  fi
+  pick="$({ livewp-list; echo "$switch"; } | fuzzel --dmenu -p 'Wallpaper: ')" || exit 0
+  [[ -n "$pick" ]] || exit 0
+  [[ "$pick" != "$switch" ]] || exec livewp-toggle
+  exec livewp-set "$pick"
+}
+
+if [[ "${LIVEWP_MENU:-}" == "fuzzel" || ! -f "$qml/shell.qml" ]] || ! command -v qs >/dev/null; then
+  fuzzel_menu
 fi
 
-pick="$({ livewp-list; echo "$switch"; } | fuzzel --dmenu -p 'Wallpaper: ')" || exit 0
-[[ -n "$pick" ]] || exit 0
-[[ "$pick" != "$switch" ]] || exec livewp-toggle
-exec livewp-set "$pick"
+# Already open: close it.
+if [[ -f "$pidfile" ]]; then
+  pid="$(< "$pidfile")"
+  if [[ "$pid" =~ ^[0-9]+$ ]] && grep -qaF -- "$qml" "/proc/$pid/cmdline" 2>/dev/null; then
+    kill "$pid" 2>/dev/null || true
+    rm -f -- "$pidfile"
+    exit 0
+  fi
+fi
+
+lang="${LIVEWP_LANG:-}"
+if [[ -z "$lang" ]]; then
+  case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in
+    id*) lang="id" ;;
+    *) lang="en" ;;
+  esac
+fi
+
+# From the repo: share/livewp.png. Installed: the icon in ~/.local/share/icons.
+icon="$here/../share/livewp.png"
+[[ -f "$icon" ]] || icon="$here/../share/icons/hicolor/512x512/apps/livewp.png"
+
+echo "$$" > "$pidfile"
+export LIVEWP_DIR="${LIVEWP_DIR:-$HOME/Videos/livewp}" LIVEWP_BIN="$here" \
+  LIVEWP_LANG="$lang" LIVEWP_ICON="$(readlink -f -- "$icon")"
+exec qs -n -p "$qml" >/dev/null 2>&1

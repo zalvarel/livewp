@@ -10,7 +10,7 @@ Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat m
 
 ## Fitur
 
-- Pilih video lewat menu di launcher
+- Pilih video lewat popup dengan thumbnail, atau menu fuzzel biasa
 - Satu tombol untuk satu wallpaper
 - Nyala/matikan lewat launcher, menu, atau `Alt+Shift+W`, tetap mati setelah login
 - Wallpaper terakhir menyala lagi setelah login
@@ -21,9 +21,11 @@ Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat m
 
 - Hyprland, dengan config Lua atau `.conf`
 - `mpvpaper`, `fuzzel`, `ffmpeg`, `libnotify`
+- Opsional: `quickshell`, untuk menu dengan thumbnail. Tanpa itu, menu memakai fuzzel.
 
 ```sh
 paru -S --needed mpvpaper fuzzel ffmpeg libnotify
+paru -S quickshell-git   # opsional
 ```
 
 ## Instalasi
@@ -43,6 +45,20 @@ Installer bertanya dulu sebelum mengubah config Hyprland, dan membuat backup. Pa
 2. Kecilkan yang besar: `~/.local/bin/livewp-convert --all`
 3. Atur tombolnya: `~/.local/bin/livewp-slots`
 4. Tekan `Alt+F1`, atau buka **Live Wallpaper** dari launcher
+
+## Menu
+
+Kalau Quickshell terpasang, `livewp-menu` membuka popup di tengah layar. Jalankan lagi untuk menutupnya. Menu ini instance Quickshell sendiri, jadi config shell kamu (Caelestia atau lainnya) tidak diubah, dan prosesnya keluar saat menu ditutup.
+
+| Tombol | Fungsi |
+|---|---|
+| Ketik | Cari |
+| Panah | Pindah pilihan |
+| `Enter` atau klik | Pasang wallpaper, otomatis menyala kalau sedang mati. Menu tetap terbuka |
+| `Tab` atau tombol geser | Nyala/matikan live wallpaper |
+| `Esc` atau klik di luar | Tutup |
+
+Thumbnail dibuat sekali dengan ffmpeg dan disimpan di `~/.cache/livewp/thumbs`, lalu dibuat ulang kalau videonya berubah. Bahasa menu mengikuti locale, atau pakai `LIVEWP_LANG=id`.
 
 Daftar perintah, pengaturan, dan solusi masalah ada di [README bahasa Inggris](README.md).
 

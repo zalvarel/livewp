@@ -9,6 +9,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bin="$HOME/.local/bin"
 apps="$HOME/.local/share/applications"
 icons="$HOME/.local/share/icons/hicolor/512x512/apps"
+menu="$HOME/.local/share/livewp/menu"
 hypr="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 mode="ask"
 
@@ -20,16 +21,25 @@ case "${1:-}" in
 esac
 
 missing=()
-for cmd in mpvpaper fuzzel ffmpeg notify-send; do
+for cmd in mpvpaper ffmpeg notify-send; do
   command -v "$cmd" >/dev/null || missing+=("$cmd")
 done
+# The menu needs Quickshell or fuzzel. Quickshell gives the thumbnail popup.
+if ! command -v qs >/dev/null && ! command -v fuzzel >/dev/null; then
+  missing+=("fuzzel")
+fi
 if (( ${#missing[@]} )); then
   echo "Missing programs: ${missing[*]}"
   echo "On Arch: paru -S --needed mpvpaper fuzzel ffmpeg libnotify"
 fi
+if ! command -v qs >/dev/null; then
+  echo "Optional: install quickshell for the menu with thumbnails, fuzzel is used until then."
+fi
 
-mkdir -p "$bin" "$apps" "$icons" "${LIVEWP_DIR:-$HOME/Videos/livewp}"
+mkdir -p "$bin" "$apps" "$icons" "$menu" "${LIVEWP_DIR:-$HOME/Videos/livewp}"
 install -m 755 "$here"/bin/livewp-* "$bin/"
+rm -f -- "$menu"/*.qml
+install -m 644 "$here"/share/livewp/menu/*.qml "$menu/"
 install -m 644 "$here/share/livewp.png" "$icons/livewp.png"
 for app in livewp livewp-toggle; do
   sed "s|@BIN@|$bin|; s|@ICON@|$icons/livewp.png|" "$here/share/$app.desktop" > "$apps/$app.desktop"

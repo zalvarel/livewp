@@ -2,6 +2,10 @@
 // Started by livewp-menu, which sets LIVEWP_DIR, LIVEWP_BIN, LIVEWP_LANG
 // and LIVEWP_ICON. This is a separate Quickshell instance that quits when
 // the menu closes, so it uses no memory while it is closed.
+//
+// While the menu is open, a shortcuts inhibitor sends every key to the menu
+// instead of Hyprland. So Super+Q closes the menu, not the window behind it,
+// and the menu handles its own shortcut (LIVEWP_MENU_KEY) and Alt+F1..F12.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -14,6 +18,10 @@ ShellRoot {
     readonly property string bin: Quickshell.env("LIVEWP_BIN") || Quickshell.env("HOME") + "/.local/bin"
     readonly property string icon: Quickshell.env("LIVEWP_ICON") || ""
     readonly property bool indonesian: (Quickshell.env("LIVEWP_LANG") || "") === "id"
+
+    // The shortcut that opens the menu, as in the Hyprland config. Pressed
+    // again it closes the menu.
+    readonly property var menuKey: parseKey(Quickshell.env("LIVEWP_MENU_KEY") || "ALT + SHIFT + W")
 
     readonly property var tr: indonesian ? {
         "search": "Cari wallpaper...",
@@ -116,8 +124,42 @@ ShellRoot {
         grid.positionViewAtIndex(i, GridView.Contain);
     }
 
+    // "ALT + SHIFT + W" -> { mods, key }
+    function parseKey(text) {
+        const names = { "SUPER": Qt.MetaModifier, "WIN": Qt.MetaModifier, "META": Qt.MetaModifier,
+            "ALT": Qt.AltModifier, "SHIFT": Qt.ShiftModifier, "CTRL": Qt.ControlModifier, "CONTROL": Qt.ControlModifier };
+        let mods = 0, key = -1;
+        for (const part of text.toUpperCase().split(/[\s+]+/).filter(p => p)) {
+            if (names[part] !== undefined)
+                mods |= names[part];
+            else
+                key = Qt["Key_" + part.charAt(0) + part.slice(1).toLowerCase()] ?? Qt["Key_" + part] ?? -1;
+        }
+        return { mods: mods, key: key };
+    }
+
     // Keys typed in the search box. Returns true when the key was used.
-    function handleKey(key) {
+    function handleKey(key, modifiers) {
+        const mods = (modifiers || 0) & (Qt.MetaModifier | Qt.AltModifier | Qt.ShiftModifier | Qt.ControlModifier);
+
+        // Super+Q closes the menu. Hyprland doesn't see it while the menu is open.
+        if (key === Qt.Key_Q && mods === Qt.MetaModifier) {
+            close();
+            return true;
+        }
+        if (key === menuKey.key && mods === menuKey.mods) {
+            close();
+            return true;
+        }
+        // Alt+F1..F12 still set the wallpaper while the menu is open.
+        if (mods === Qt.AltModifier && key >= Qt.Key_F1 && key <= Qt.Key_F12) {
+            apply(items.find(it => it.key === "F" + (key - Qt.Key_F1 + 1)));
+            return true;
+        }
+        // Other Super shortcuts do nothing here, and don't type into the search.
+        if (mods & Qt.MetaModifier)
+            return true;
+
         switch (key) {
         case Qt.Key_Escape:
             close();
@@ -247,6 +289,17 @@ ShellRoot {
         WlrLayershell.namespace: "livewp-menu"
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
+        // Keys go to the menu, not to Hyprland, while it is open. Closing the
+        // menu removes the inhibitor, so Super+Q works as usual again.
+        ShortcutInhibitor {
+            id: inhibitor
+            window: win
+            enabled: true
+            // Hyprland stopped it: Super+Q would reach the window behind the
+            // menu again, so close the menu right away.
+            onCancelled: shell.close()
+        }
+
         // Click outside the popup closes the menu.
         MouseArea {
             anchors.fill: parent
@@ -330,11 +383,49 @@ ShellRoot {
 
                     Switch {
                         id: toggle
-                        anchors.right: parent.right
+                        anchors.right: closeButton.left
+                        anchors.rightMargin: 18
                         anchors.verticalCenter: parent.verticalCenter
                         on: shell.live
                         accent: shell.accent
                         onToggled: shell.setLive(!shell.live)
+                    }
+
+                    // Close button: only closes the menu.
+                    Rectangle {
+                        id: closeButton
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 36
+                        height: 36
+                        radius: 18
+                        color: Qt.rgba(1, 1, 1, closeMouse.pressed ? 0.2 : closeMouse.containsMouse ? 0.13 : 0.06)
+                        border.width: 1
+                        border.color: Qt.rgba(1, 1, 1, closeMouse.containsMouse ? 0.2 : 0.1)
+                        Behavior on color { ColorAnimation { duration: 120 } }
+
+                        Repeater {
+                            model: [45, -45]
+                            Rectangle {
+                                required property int modelData
+                                anchors.centerIn: parent
+                                width: 14
+                                height: 2
+                                radius: 1
+                                rotation: modelData
+                                color: closeMouse.containsMouse ? "#ffffff" : "#c3cdd6"
+                                antialiasing: true
+                            }
+                        }
+
+                        MouseArea {
+                            id: closeMouse
+                            anchors.fill: parent
+                            anchors.margins: -2
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: shell.close()
+                        }
                     }
                 }
 
@@ -492,7 +583,7 @@ ShellRoot {
                         }
 
                         Keys.onPressed: event => {
-                            if (shell.handleKey(event.key))
+                            if (shell.handleKey(event.key, event.modifiers))
                                 event.accepted = true;
                         }
 

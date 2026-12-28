@@ -11,8 +11,9 @@ for i = 1, 12 do
     hl.bind("ALT + F" .. i, hl.dsp.exec_cmd(bin .. "/livewp-key " .. i))
 end
 
--- Alt+Shift+W turns the live wallpaper on or off
-hl.bind("ALT + SHIFT + W", hl.dsp.exec_cmd(bin .. "/livewp-toggle"))
+-- Alt+Shift+W opens the menu, and closes it again. On/off is in the menu.
+-- Changed this key? Set the same in LIVEWP_MENU_KEY, the menu closes with it.
+hl.bind("ALT + SHIFT + W", hl.dsp.exec_cmd(bin .. "/livewp-menu"))
 
 -- Fade between wallpapers. Other styles: "popin 80%", "slide left"
 hl.layer_rule({

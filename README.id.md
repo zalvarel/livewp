@@ -12,7 +12,8 @@ Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat m
 
 - Pilih video lewat popup dengan thumbnail, atau menu fuzzel biasa
 - Satu tombol untuk satu wallpaper
-- Nyala/matikan lewat launcher, menu, atau `Alt+Shift+W`, tetap mati setelah login
+- `Alt+Shift+W` membuka menu, pencet lagi untuk menutup
+- Nyala/matikan lewat menu atau launcher, tetap mati setelah login
 - Wallpaper terakhir menyala lagi setelah login
 - Video berhenti saat tertutup jendela, supaya hemat CPU dan RAM
 - Mengecilkan video 4K ke 1080p 30 fps
@@ -56,7 +57,10 @@ Kalau Quickshell terpasang, `livewp-menu` membuka popup di tengah layar. Jalanka
 | Panah | Pindah pilihan |
 | `Enter` atau klik | Pasang wallpaper, otomatis menyala kalau sedang mati. Menu tetap terbuka |
 | `Tab` atau tombol geser | Nyala/matikan live wallpaper |
-| `Esc` atau klik di luar | Tutup |
+| `Esc`, `Super+Q`, `Alt+Shift+W`, tombol ×, atau klik di luar | Tutup. Wallpaper dan status on/off tidak berubah |
+| `Alt+F1` sampai `Alt+F12` | Pasang wallpaper itu, seperti biasa |
+
+Selama menu terbuka, semua tombol dikirim ke menu, bukan ke Hyprland. Jadi `Super+Q` menutup menu, bukan jendela di belakangnya. Shortcut Hyprland lain normal lagi begitu menu ditutup. Kalau shortcut menu kamu ganti, isi juga `LIVEWP_MENU_KEY` dengan kombinasi yang sama.
 
 Thumbnail dibuat sekali dengan ffmpeg dan disimpan di `~/.cache/livewp/thumbs`, lalu dibuat ulang kalau videonya berubah. Bahasa menu mengikuti locale, atau pakai `LIVEWP_LANG=id`.
 

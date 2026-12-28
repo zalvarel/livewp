@@ -5,6 +5,10 @@
 - New menu with thumbnails, made with Quickshell: search, `F1`-`F12` badges, the current wallpaper marked, and an on/off switch
 - Keyboard: arrows to move, `Enter` to set, `Tab` for on/off, `Esc` to close
 - Running `livewp-menu` again closes the menu
+- `Alt+Shift+W` now opens and closes the menu, instead of turning the wallpaper on or off. On/off is the switch or `Tab` in the menu, and `livewp-toggle` is still there
+- Close the menu with the × button, `Esc`, `Super+Q`, `Alt+Shift+W` or a click outside. `Super+Q` no longer reaches the window behind the menu
+- `Alt+F1`-`Alt+F12` still work while the menu is open
+- `LIVEWP_MENU_KEY`: the menu shortcut, when you change it in the Hyprland config
 - `livewp-thumbs`: thumbnails made once with ffmpeg, cached in `~/.cache/livewp/thumbs`
 - Menu in English, or Indonesian with an `id` locale or `LIVEWP_LANG=id`
 - Quickshell is optional: without it the menu is still fuzzel, also with `LIVEWP_MENU=fuzzel`

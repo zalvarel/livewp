@@ -12,7 +12,8 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 - Pick a video from a popup with thumbnails, or a plain fuzzel menu
 - One shortcut per wallpaper
-- Turn it on or off from the launcher, the menu or `Alt+Shift+W`
+- `Alt+Shift+W` opens the menu, and closes it again
+- Turn it on or off from the menu or the launcher
 - Smooth fade between wallpapers (Lua config)
 - The last wallpaper comes back after login
 - Playback stops while windows cover the wallpaper, to save CPU and RAM
@@ -76,7 +77,10 @@ With Quickshell installed, `livewp-menu` opens a popup in the middle of the scre
 | Arrows | Move the selection |
 | `Enter` or click | Set the wallpaper. Turns it on when it is off. The menu stays open |
 | `Tab` or the switch | Turn the live wallpaper on or off |
-| `Esc` or click outside | Close |
+| `Esc`, `Super+Q`, `Alt+Shift+W`, the × button or click outside | Close. The wallpaper and on/off stay as they are |
+| `Alt+F1` to `Alt+F12` | Set that wallpaper, as usual |
+
+While the menu is open, it asks Hyprland to send every key to the menu (a shortcuts inhibitor). So `Super+Q` closes the menu, not the window behind it. Other Hyprland shortcuts work again as soon as the menu closes.
 
 Thumbnails are made once with ffmpeg and kept in `~/.cache/livewp/thumbs`. A thumbnail is made again when its video changes. The menu shows up right away, new thumbnails follow.
 
@@ -100,6 +104,7 @@ When turned off, it stays off after login. Turn it on again, or pick any wallpap
 | `LIVEWP_COOLDOWN` | `3` (seconds before a shortcut works again) |
 | `LIVEWP_LANG` | from your locale (`en` or `id`, menu language) |
 | `LIVEWP_MENU` | empty (`fuzzel` always uses the fuzzel menu) |
+| `LIVEWP_MENU_KEY` | `ALT + SHIFT + W` (set it when you change the menu shortcut, so the menu closes with it) |
 
 ## Troubleshooting
 

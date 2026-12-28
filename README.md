@@ -6,7 +6,7 @@ A small live wallpaper manager for Hyprland. Switch video wallpapers from a menu
 
 [Bahasa Indonesia](README.id.md)
 
-![livewp demo](docs/demo.webp)
+![livewp demo](docs/demo-fade.webp)
 
 ## Features
 

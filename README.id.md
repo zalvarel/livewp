@@ -6,7 +6,7 @@ Pengelola live wallpaper sederhana untuk Hyprland. Ganti wallpaper video lewat m
 
 [English](README.md)
 
-![Demo livewp](docs/demo.webp)
+![Demo livewp](docs/demo-fade.webp)
 
 ## Fitur
 
